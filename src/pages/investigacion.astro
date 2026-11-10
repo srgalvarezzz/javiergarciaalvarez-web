@@ -96,7 +96,14 @@ const datosEstructurados = publicaciones.map(articulo);
               {' '}({pub.anio}).{' '}
               {/* Sin saltos de línea dentro del <em>: el espacio en blanco del
                   marcado se renderiza y dejaba "Games and Culture . SAGE." */}
-              <em>{pub.revistaUrl ? (<a href={pub.revistaUrl} target="_blank" rel="noopener">{pub.revista}</a>) : pub.revista}</em>.{pub.editorial ? ` ${pub.editorial}.` : ''}
+              {/* Con volumen, la referencia sigue APA 7 para artículos en un
+                  número: «Revista, 21(7), 1539–1561.», sin editorial. Sin
+                  volumen (en prensa, enviado) se mantiene la forma anterior. */}
+              <em>{pub.revistaUrl ? (<a href={pub.revistaUrl} target="_blank" rel="noopener">{pub.revista}</a>) : pub.revista}</em>{pub.volumen ? (
+                <Fragment>, <em>{pub.volumen}</em>{pub.numero ? `(${pub.numero})` : ''}{pub.paginas ? `, ${pub.paginas}` : ''}.</Fragment>
+              ) : (
+                <Fragment>.{pub.editorial ? ` ${pub.editorial}.` : ''}</Fragment>
+              )}
               {/* APA 7 cierra la referencia con el DOI como URL completa, sin
                   etiqueta "DOI:" delante ni punto detrás. Al ponerlo aquí, la
                   línea suelta que había debajo sobraba: era el mismo dato y el

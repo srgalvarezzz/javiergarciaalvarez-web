@@ -22,7 +22,7 @@ import { persona } from '../utils/jsonld';
         <dl>
           <div><dt>Rol</dt><dd>Personal Docente e Investigador</dd></div>
           <div><dt>Institución</dt><dd>Universidad de Extremadura</dd></div>
-          <div><dt>Grupo</dt><dd>Nodo Educativo</dd></div>
+          <div><dt>Grupo</dt><dd><a href="https://nodoeducativo.net" target="_blank" rel="noopener">Nodo Educativo</a></dd></div>
           <div><dt>Ubicación</dt><dd>Cáceres, España</dd></div>
         </dl>
       </aside>
@@ -114,6 +114,14 @@ import { persona } from '../utils/jsonld';
     margin: 0;
   }
 
+  .about-meta dd a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 2px;
+    transition: text-decoration-color var(--transition-fast);
+  }
+  .about-meta dd a:hover { text-decoration-color: var(--color-warm); }
   .about-meta dd {
     font-family: var(--font-body);
     font-size: var(--text-sm);
