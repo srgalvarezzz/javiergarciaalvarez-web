@@ -17,11 +17,9 @@ import VoiceMarker from '../components/VoiceMarker.astro';
       <a href="/" class="btn-primary">Volver al inicio</a>
       <a href="/investigacion" class="link-arrow">
         Ver mi investigación
-        <span aria-hidden="true">→</span>
       </a>
       <a href="/recursos" class="link-arrow">
         Recursos abiertos
-        <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>
@@ -44,7 +42,7 @@ import VoiceMarker from '../components/VoiceMarker.astro';
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--color-warm);
-    letter-spacing: 0.3em;
+    letter-spacing: normal;
     margin-bottom: 2rem;
   }
 
@@ -76,11 +74,12 @@ import VoiceMarker from '../components/VoiceMarker.astro';
 
   /* Botones reutilizados (definidos por página por el scoping de Astro) */
   .btn-primary {
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     padding: 0.75rem 1.5rem;
     background: var(--color-accent);
-    color: white;
+    color: var(--color-accent-ink);
     border-radius: var(--radius-md);
     font-family: var(--font-body);
     font-weight: var(--weight-medium);
@@ -88,7 +87,7 @@ import VoiceMarker from '../components/VoiceMarker.astro';
     text-decoration: none;
     transition: background var(--transition-fast), transform var(--transition-fast);
   }
-  .btn-primary:hover { background: var(--color-accent-hover); color: white; }
+  .btn-primary:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
   .btn-primary:active { transform: translateY(1px); }
 
   .link-arrow {

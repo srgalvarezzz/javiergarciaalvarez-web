@@ -31,7 +31,6 @@ const ficha = [
     <a href="/investigacion" class="volver">← Investigación</a>
 
     <header class="page-header">
-      <p class="eyebrow">Proyecto financiado</p>
       <h1 class="page-title">{p.acronimo}</h1>
       <p class="page-lead">{p.titulo}</p>
     </header>
@@ -74,10 +73,9 @@ const ficha = [
 
   .volver {
     display: inline-block;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     text-decoration: none;
     margin-bottom: 2rem;
@@ -87,10 +85,9 @@ const ficha = [
 
   .page-header { margin-bottom: calc(var(--space-section) * 0.5); max-width: 46rem; }
   .page-header .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin-bottom: 1rem;
   }
@@ -132,10 +129,9 @@ const ficha = [
   }
   .ficha div { display: flex; flex-direction: column; gap: 0.25rem; }
   .ficha dt {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin: 0;
   }

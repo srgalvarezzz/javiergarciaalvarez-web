@@ -23,7 +23,6 @@ import { persona } from '../utils/jsonld';
         <a href="/investigacion" class="btn-primary">Mi investigación</a>
         <a href="/sobre-mi" class="link-arrow">
           Sobre mí
-          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -41,7 +40,6 @@ import { persona } from '../utils/jsonld';
   <!-- ── En qué investigo (Fase 3) ─────────────────────────────────── -->
   <section class="research-areas">
     <div class="research-areas-header">
-      <p class="eyebrow">Áreas</p>
       <h2 class="section-title">En qué investigo</h2>
     </div>
     <div class="research-areas-grid">
@@ -73,7 +71,6 @@ import { persona } from '../utils/jsonld';
           {enlace && (
             <a href={enlace.href} class="research-card-link">
               {enlace.label}
-              <span aria-hidden="true">→</span>
             </a>
           )}
         </article>
@@ -88,7 +85,7 @@ import { persona } from '../utils/jsonld';
         <h2 class="home-cta-title">Recursos abiertos</h2>
         <p class="home-cta-lead">Datasets, calculadora de baremos y herramientas para investigadores.</p>
       </div>
-      <a href="/recursos" class="btn-primary">Explorar recursos →</a>
+      <a href="/recursos" class="btn-primary">Explorar recursos</a>
     </div>
   </section>
 
@@ -98,7 +95,7 @@ import { persona } from '../utils/jsonld';
   /* ── Hero (Fase 2) ── usa los tokens definidos en tokens.css ── */
   .hero {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 4rem;
     align-items: center;
     max-width: var(--max-content);
@@ -108,7 +105,7 @@ import { persona } from '../utils/jsonld';
 
   @media (max-width: 768px) {
     .hero {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 2.5rem;
     }
   }
@@ -158,11 +155,12 @@ import { persona } from '../utils/jsonld';
   }
 
   .btn-primary {
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     padding: 0.75rem 1.5rem;
     background: var(--color-accent);
-    color: white;
+    color: var(--color-accent-ink);
     border-radius: var(--radius-md);
     font-family: var(--font-body);
     font-weight: var(--weight-medium);
@@ -173,7 +171,7 @@ import { persona } from '../utils/jsonld';
 
   .btn-primary:hover {
     background: var(--color-accent-hover);
-    color: white;
+    color: var(--color-accent-ink);
   }
 
   .btn-primary:active {
@@ -234,10 +232,9 @@ import { persona } from '../utils/jsonld';
   }
 
   .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin-bottom: 1rem;
     font-weight: var(--weight-regular);

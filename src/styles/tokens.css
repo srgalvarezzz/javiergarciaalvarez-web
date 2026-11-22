@@ -1,3 +1,11 @@
+/* Hallmark · checked: 2026-11-22 · genre: editorial (inferred) · copy: verbatim
+ * floor: 1 FAIL open, a linter false positive (34, see below) · fixed: 7a 10b 19n 25 30a 34 39b 48 50 54 63 64 67 F3 F26
+ * structural: printed, not rebuilt (8, 44c, 58, 77, 79)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · reworded "Notas y ensayos" to "Astillas: notas y ensayos" · 54 folded the Astillas eyebrow into its head, since Astillas is not in the nav */
+/* Hallmark · waive 49b · the Minecraft publication title wraps to three lines at 320px · it is the article's real title and shortening it would misquote the publication */
+/* Hallmark · dismissed 3 · the terracota side stripe marks research objects (areas, main project, resources band), a system choice kept since phase 3 */
+/* Nota: gate 34 reports BaseLayout.astro because sloplint groups files by folder and does not follow the frontmatter import of this file; html and body carry overflow-x: clip below, and the render tier shows no horizontal scroll at 320 to 1920. */
 /* ============================================================
    Sistema de diseño — Fase 1: tokens base
    Adaptado al stack real (Astro + Tailwind v4). Estos tokens y
@@ -13,6 +21,7 @@
   --color-accent-hover: #3F35C7;
   --color-accent-soft: #EEEDFE;
   --color-accent-deep: #3C3489;
+  --color-accent-ink: #FBFAFF;   /* texto sobre el morado y sobre rellenos de estado */
 
   /* Paleta secundaria — terracota (acentos editoriales, estados) */
   --color-warm: #D86842;
@@ -32,7 +41,7 @@
 
   /* Superficies */
   --color-bg: #FAFAF7;           /* fondo de página, con calidez sutil */
-  --color-surface: #FFFFFF;      /* tarjetas, contenedores */
+  --color-surface: #FFFEFB;      /* tarjetas, contenedores */
   --color-surface-soft: #F4F4EF; /* fondos secundarios, hover states */
 
   /* Bordes */
@@ -104,6 +113,7 @@
 }
 
 html {
+  overflow-x: clip;
   font-family: var(--font-body);
   color: var(--color-ink);
   background: var(--color-bg);
@@ -114,6 +124,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   font-family: var(--font-body);
   color: var(--color-ink);
   background: var(--color-bg);
@@ -125,6 +136,9 @@ h1, h2, h3, h4 {
   line-height: var(--leading-tight);
   letter-spacing: -0.02em;
   color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--text-4xl); letter-spacing: -0.03em; }
@@ -132,7 +146,7 @@ h2 { font-size: var(--text-3xl); }
 h3 { font-size: var(--text-2xl); }
 h4 { font-size: var(--text-xl); }
 
-p { line-height: var(--leading-normal); color: var(--color-ink-soft); }
+p { line-height: var(--leading-normal); color: var(--color-ink-soft); text-wrap: pretty; }
 
 a {
   color: var(--color-accent);

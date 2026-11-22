@@ -114,7 +114,6 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
   <div class="resources-page">
 
     <header class="page-header">
-      <p class="eyebrow">Recursos</p>
       <h1 class="page-title">Recursos abiertos</h1>
       <p class="page-lead">
         Lo que produzco mientras investigo, en abierto. Si te resulta útil, úsalo y cítame. Si encuentras un error, dímelo.
@@ -182,7 +181,7 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
 
           <div class="resource-card-actions">
             {r.status === 'upcoming' ? (
-              <a href={r.accion.url} class="btn-secondary">{r.accion.label} →</a>
+              <a href={r.accion.url} class="btn-secondary">{r.accion.label}</a>
             ) : (
               <a
                 href={r.accion.url}
@@ -327,10 +326,9 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
   /* Header de página */
   .page-header { margin-bottom: 3rem; max-width: 42rem; }
   .page-header .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin-bottom: 1rem;
   }
@@ -374,6 +372,7 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
     background: transparent;
     border: 1px solid var(--color-border);
     padding: 0.4rem 0.85rem;
+    min-height: 44px;
     border-radius: var(--radius-sm);
     cursor: pointer;
     transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
@@ -381,19 +380,19 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
   .filter-chip:hover { border-color: var(--color-border-strong); color: var(--color-ink); }
   .filter-chip.is-active { background: var(--color-ink); color: var(--color-bg); border-color: var(--color-ink); }
   .filter-chip-count {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.7rem;
     opacity: 0.7;
     padding: 0.1rem 0.4rem;
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--color-accent-ink) 8%, transparent);
     border-radius: 99px;
   }
   .filter-chip:not(.is-active) .filter-chip-count { background: var(--color-surface-soft); color: var(--color-ink-muted); }
   .resources-meta {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
     color: var(--color-ink-muted);
-    letter-spacing: 0.04em;
+    letter-spacing: normal;
   }
 
   /* Lista */
@@ -420,10 +419,9 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     font-weight: var(--weight-regular);
   }
@@ -456,8 +454,7 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
     font-weight: var(--weight-medium);
     color: var(--color-ink-muted);
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: normal;
   }
   .resource-card-doi code { background: transparent; padding: 0; font-family: var(--font-mono); }
 
@@ -495,10 +492,9 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
   }
   .resource-card-metadata > div { display: flex; flex-direction: column; gap: 0.25rem; }
   .resource-card-metadata dt {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin: 0;
   }
@@ -514,12 +510,13 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
   .resource-card-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
   .btn-primary {
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 1.25rem;
     background: var(--color-accent);
-    color: white;
+    color: var(--color-accent-ink);
     border-radius: var(--radius-md);
     font-family: var(--font-body);
     font-weight: var(--weight-medium);
@@ -527,7 +524,7 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
     text-decoration: none;
     transition: background var(--transition-fast), transform var(--transition-fast);
   }
-  .btn-primary:hover { background: var(--color-accent-hover); color: white; }
+  .btn-primary:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
   .btn-primary:active { transform: translateY(1px); }
 
   .btn-secondary {
@@ -614,10 +611,9 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
     border-bottom: 1px solid var(--color-border);
   }
   .cite-format-name {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     font-weight: var(--weight-medium);
   }
@@ -634,7 +630,7 @@ const cards = recursos.map((r) => ({ ...r, cites: buildCitations(r) }));
     transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   }
   .copy-btn-large:hover { background: var(--color-ink); color: var(--color-bg); border-color: var(--color-ink); }
-  .copy-btn-large.is-copied { background: var(--color-success); color: white; border-color: var(--color-success); }
+  .copy-btn-large.is-copied { background: var(--color-success); color: var(--color-accent-ink); border-color: var(--color-success); }
   .cite-format-text {
     font-family: var(--font-mono);
     font-size: var(--text-xs);

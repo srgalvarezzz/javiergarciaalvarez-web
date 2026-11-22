@@ -48,7 +48,6 @@ const ficha = [
     <a href="/recursos" class="volver">← Recursos</a>
 
     <header class="page-header">
-      <p class="eyebrow">Herramienta</p>
       <h1 class="page-title">{recurso.titulo}</h1>
       <p class="page-lead">{recurso.descripcion}</p>
     </header>
@@ -100,7 +99,6 @@ const ficha = [
           class="link-arrow"
         >
           Avisar de un error
-          <span aria-hidden="true">→</span>
         </a>
       </div>
       <p class="salida-nota">
@@ -121,10 +119,9 @@ const ficha = [
 
   .volver {
     display: inline-block;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     text-decoration: none;
     margin-bottom: 2rem;
@@ -134,10 +131,9 @@ const ficha = [
 
   .page-header { margin-bottom: 2.5rem; max-width: 42rem; }
   .page-header .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin-bottom: 1rem;
   }
@@ -213,10 +209,9 @@ const ficha = [
   }
   .ficha div { display: flex; flex-direction: column; gap: 0.25rem; }
   .ficha dt {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin: 0;
   }
@@ -255,12 +250,13 @@ const ficha = [
   }
 
   .btn-primary {
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     background: var(--color-accent);
-    color: white;
+    color: var(--color-accent-ink);
     border-radius: var(--radius-md);
     font-family: var(--font-body);
     font-weight: var(--weight-medium);
@@ -268,7 +264,7 @@ const ficha = [
     text-decoration: none;
     transition: background var(--transition-fast);
   }
-  .btn-primary:hover { background: var(--color-accent-hover); color: white; }
+  .btn-primary:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
 
   .link-arrow {
     display: inline-flex;

@@ -23,7 +23,6 @@ const datosEstructurados = publicaciones.map(articulo);
   <div class="research-page">
 
     <header class="page-header">
-      <p class="eyebrow">Investigación</p>
       <h1 class="page-title">Líneas de trabajo en curso</h1>
       <p class="page-lead">
         Lo que estoy investigando ahora mismo y los proyectos que mantengo activos en paralelo.
@@ -33,7 +32,7 @@ const datosEstructurados = publicaciones.map(articulo);
     <!-- Proyecto principal -->
     <section class="main-project">
       <div class="section-label">
-        <span class="section-label-number">Proyecto principal</span>
+        <h2 class="section-label-number">Proyecto principal</h2>
         <span class:list={['status-pill', proyectoPrincipal.estadoClase]}>
           <span class="status-dot" aria-hidden="true"></span>
           {proyectoPrincipal.estado}
@@ -41,9 +40,9 @@ const datosEstructurados = publicaciones.map(articulo);
       </div>
 
       <article class="main-project-card">
-        <h2 class="main-project-title">
+        <h3 class="main-project-title">
           {proyectoPrincipal.titulo}
-        </h2>
+        </h3>
         <p class="main-project-body">
           {proyectoPrincipal.cuerpo}
         </p>
@@ -188,9 +187,9 @@ const datosEstructurados = publicaciones.map(articulo);
             <span class="peer-review-journal">
               {rev.revistaUrl ? (<a href={rev.revistaUrl} target="_blank" rel="noopener">{rev.revista}</a>) : rev.revista}
             </span>
-            {rev.editorial && <span class="peer-review-publisher"> · {rev.editorial}</span>}
+            {rev.editorial && <span class="peer-review-publisher">, {rev.editorial}</span>}
             <span class="peer-review-count">
-              {rev.anio} · {rev.numero} {rev.numero === 1 ? 'revisión' : 'revisiones'}
+              {rev.numero} {rev.numero === 1 ? 'revisión' : 'revisiones'} en {rev.anio}
             </span>
           </li>
         ))}
@@ -218,10 +217,9 @@ const datosEstructurados = publicaciones.map(articulo);
     max-width: 42rem;
   }
   .page-header .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     margin-bottom: 1rem;
   }
@@ -256,10 +254,9 @@ const datosEstructurados = publicaciones.map(articulo);
     border-bottom: 1px solid var(--color-border);
   }
   .section-label-number {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: normal;
     color: var(--color-ink-muted);
     font-weight: var(--weight-regular);
   }
@@ -337,7 +334,7 @@ const datosEstructurados = publicaciones.map(articulo);
     line-height: var(--leading-relaxed);
     color: var(--color-ink-soft);
     margin-bottom: 2rem;
-    max-width: 56rem;
+    max-width: 65ch;
   }
   .main-project-tags {
     display: flex;
@@ -377,7 +374,7 @@ const datosEstructurados = publicaciones.map(articulo);
   .status-pill.status-completed .status-dot::after { display: none; }
 
   .status-pill.status-paused {
-    background: #FBE9D9;
+    background: var(--color-warm-soft);
     color: var(--color-warm-deep);
   }
   .status-pill.status-paused .status-dot { background: var(--color-warm); }
@@ -511,7 +508,7 @@ const datosEstructurados = publicaciones.map(articulo);
     font-size: var(--text-sm);
     line-height: var(--leading-normal);
     color: var(--color-ink-soft);
-    max-width: 42rem;
+    max-width: 65ch;
     margin-bottom: 0.6rem;
   }
 
