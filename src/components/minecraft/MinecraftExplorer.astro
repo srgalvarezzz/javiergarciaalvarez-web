@@ -1,34 +1,31 @@
 ---
 /**
- * Explorador de la revisión sobre Minecraft (106 artículos, 2014–2024).
+ * Explorador de la revisión sobre Minecraft (106 artículos, 2014 a 2024).
  *
  * Puerto de la implementación de referencia autocontenida. Se mantiene como un
  * único componente con un solo <script> a propósito: los componentes .astro no
- * son islas —las directivas client:* solo existen para componentes de
- * framework— así que no hay estado que compartir entre ellas ni hidratación
+ * son islas (las directivas client:* solo existen para componentes de
+ * framework), así que no hay estado que compartir entre ellas ni hidratación
  * que escalonar. Un módulo, un ámbito, cero fontanería.
  *
- * Los datos se importan desde src/data/minecraft.json en lugar de ir
- * incrustados como en la referencia. Vite los empaqueta en el chunk.
+ * Los datos se importan desde src/data/minecraft.json. Vite los empaqueta.
  *
  * Los estilos van con is:global y cada selector acotado a mano bajo .mc, no
- * con el ámbito automático de Astro. El motivo es concreto: Astro acota
- * marcando con data-astro-cid las etiquetas que renderiza al construir, y este
- * script crea en tiempo de ejecución los chips, las barras, las filas de la
- * tabla y las estadísticas. Esos elementos nacen sin la marca, así que ninguna
- * regla acotada les alcanzaba y salían sin estilo.
+ * con el ámbito automático de Astro: el script crea en tiempo de ejecución los
+ * chips, las barras, las filas de la tabla y las cifras, y esos elementos nacen
+ * sin la marca data-astro-cid. El prefijo .mc no es opcional.
  *
- * El acotado manual bajo .mc cumple el mismo fin —nada se escapa al resto del
- * sitio— y además cubre lo que se genera después de cargar. Al añadir CSS
- * aquí, el prefijo .mc no es opcional.
+ * Desde el restyle de noviembre de 2026 el explorador habla el idioma del
+ * sitio: titulares y cifras en la serif de display, etiquetas en la fuente de
+ * cuerpo, los colores de tokens.css (la serie de los gráficos incluida, en
+ * --data-1 a --data-6) y el chip activo en tinta, como en Recursos.
  */
 ---
 
 <div class="mc">
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">Una década de producción científica</p>
-      <h1>Diez años investigando un <em>juego de bloques</em> como herramienta educativa</h1>
+      <h1>Diez años investigando un juego de bloques como herramienta educativa</h1>
       <p class="lede">Cada bloque de este terreno es un artículo científico. La altura de cada columna es lo que se publicó ese año sobre el uso educativo de Minecraft, desde que Microsoft compró el juego en 2014 hasta el cierre de la búsqueda en 2024. Los filtros de más abajo excavan el terreno.</p>
       <div class="terrain-wrap"><svg id="terrain" role="img" aria-label="Terreno de bloques: número de publicaciones por año entre 2014 y 2024"></svg></div>
       <div class="terrain-note">
@@ -53,7 +50,7 @@
 
   <section>
     <div class="wrap">
-      <div class="sechead"><p class="eyebrow">01</p><h2>Dónde se juega</h2></div>
+      <h2>Dónde se juega</h2>
       <p class="secsub">La distinción entre contexto formal (dentro del aula y del currículo), no formal (clubes, campamentos, talleres dirigidos por investigadores) e informal (juego espontáneo, sin objetivo pedagógico impuesto) organiza buena parte de lo que se puede concluir del conjunto.</p>
       <div class="grid2">
         <div class="card"><h3>Contexto educativo</h3><p class="hint">Solo estudios con intervención · n indicada a la derecha</p><div class="bars" id="c_edu"></div></div>
@@ -64,9 +61,9 @@
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
-      <div class="sechead"><p class="eyebrow">02</p><h2>Qué se pregunta</h2></div>
+      <h2>Qué se pregunta</h2>
       <p class="secsub">Cada artículo se clasificó según el objetivo dominante de su investigación. Una mayoría examina la herramienta en sí (¿sirve Minecraft para enseñar?) antes que un aprendizaje concreto, lo que dice bastante sobre la madurez del campo.</p>
       <div class="grid2">
         <div class="card"><h3>Objetivo del estudio</h3><p class="hint">Categoría única por artículo</p><div class="bars" id="c_aim"></div></div>
@@ -77,9 +74,9 @@
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
-      <div class="sechead"><p class="eyebrow">03</p><h2>Sobre qué teoría se apoya</h2></div>
+      <h2>Sobre qué teoría se apoya</h2>
       <p class="secsub">El dato más incómodo del conjunto no es cuál es la teoría dominante, sino cuántos artículos no declaran ninguna. Sin marco teórico explícito, una intervención se puede describir pero no comparar con otra.</p>
       <div class="grid2">
         <div class="card"><h3>Teorías del aprendizaje declaradas</h3><p class="hint">Un artículo puede declarar varias</p><div class="bars" id="c_theory"></div></div>
@@ -88,17 +85,17 @@
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
-      <div class="sechead"><p class="eyebrow">04</p><h2>De qué se habla</h2></div>
+      <h2>De qué se habla</h2>
       <p class="secsub">Red de coocurrencia de las palabras clave declaradas por los autores. Dos términos se unen cuando aparecen juntos en al menos dos artículos; el tamaño del nodo es su frecuencia. Arrastra los nodos para separar los grupos.</p>
-      <div class="card" style="padding:0"><canvas id="net"></canvas></div>
+      <div class="card card-net"><canvas id="net" role="img" aria-label="Red de coocurrencia de las palabras clave de los artículos seleccionados"></canvas></div>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
-      <div class="sechead"><p class="eyebrow">05</p><h2>Los 106 artículos</h2></div>
+      <h2>Los 106 artículos</h2>
       <p class="secsub">El corpus completo, con enlace al DOI de cada trabajo. Responde a los filtros activos y se puede ordenar por cualquier columna.</p>
       <div class="tablewrap"><table id="tbl"><thead><tr>
         <th><button class="tbtn" data-s="y" type="button">Año</button></th>
@@ -109,11 +106,11 @@
         <th><button class="tbtn" data-s="edu" type="button">Contexto</button></th>
         <th>DOI</th>
       </tr></thead><tbody id="tbody"></tbody></table></div>
-      <p class="hint" style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px" id="tblnote"></p>
+      <p class="hint tblnote" id="tblnote"></p>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
       <div class="note">
         <h3>Cómo leer estos gráficos sin equivocarse</h3>
@@ -130,201 +127,177 @@
     </div>
   </div>
 
-  <footer>
+  <footer class="procedencia">
     <div class="wrap">
-      <p class="eyebrow">Procedencia de los datos</p>
-      <p style="max-width:70ch;margin-top:12px">Esta página es una síntesis divulgativa en castellano elaborada a partir del conjunto de datos abierto de la revisión, no una reproducción del artículo publicado. Los gráficos se generan directamente desde la hoja de codificación depositada en Zenodo. El artículo completo, con la discusión y las conclusiones, se publicó en <i>Games and Culture</i>.</p>
+      <h2>Procedencia de los datos</h2>
+      <p class="procedencia-texto">Esta página es una síntesis divulgativa en castellano elaborada a partir del conjunto de datos abierto de la revisión, no una reproducción del artículo publicado. Los gráficos se generan directamente desde la hoja de codificación depositada en Zenodo. El artículo completo, con la discusión y las conclusiones, se publicó en <i>Games and Culture</i>.</p>
       <div class="cite">García-Álvarez, J., &amp; Acevedo-Borrega, J. (2025). <i>Minecraft Systematic Review Dataset</i>. Zenodo. https://doi.org/10.5281/zenodo.14724748</div>
-      <p style="margin-top:22px;font-size:13px;color:#8A93A3">Datos bajo la licencia del depósito en Zenodo. Texto y visualizaciones de esta página: Javier García Álvarez.</p>
+      <p class="procedencia-licencia">Datos bajo la licencia del depósito en Zenodo. Texto y visualizaciones de esta página: Javier García Álvarez.</p>
     </div>
   </footer>
   <div class="tip" id="tip"></div>
 </div>
 
 <style is:global>
-.mc{
-  /* Marca alineada con tokens.css. Antes cada valor difería del equivalente
-     del sitio en un ΔE de entre 2 y 9: por debajo de 5 el ojo no ve otro
-     color, ve el mismo mal puesto, y a 9 tampoco se lee como decisión. Ahora
-     son exactamente los mismos hex, así que la diferencia entre explorador y
-     sitio queda donde sí es deliberada: la geometría. */
-  --ink:#0F0F1A; --ink-soft:#4A4A5C; --paper:#FAFAF7; --paper2:#F4F4EF;
-  --card:#FFFFFF; --rule:#D0D0D8; --rule2:#E8E8EC;
-  --muted:#6E6E7D; --accent:#5046E4; --accent-soft:#EEEDFE; --amber:#D86842;
-  /* Serie categórica: codifica datos, no marca, así que no se deriva del
-     acento —seis tonos de un mismo color se distinguirían mal en un gráfico—.
-     Solo el primero y el tercero se alinean, que eran el acento y el cálido
-     antiguos y chocaban con los nuevos. */
-  --c1:#5046E4; --c2:#0E7C86; --c3:#D86842; --c4:#8B2E6B; --c5:#5C7A29; --c6:#4A5568;
-  /* Cuerpo y monoespaciada, las del sitio: ya vienen cargadas por BaseLayout.
-     Los titulares se quedan en Archivo, que es lo que hace que esto parezca un
-     instrumento y no un artículo. Antes el sistema estaba invertido: el sitio
-     titula en serif y narra en sans, y aquí era justo al revés. */
-  --mono:"JetBrains Mono","Courier New",monospace;
-  --disp:"Archivo",system-ui,sans-serif;
-  --body:"Inter Tight",-apple-system,BlinkMacSystemFont,sans-serif;
-}
 .mc *{box-sizing:border-box}
 .mc{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:17px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  color:var(--color-ink);
+  font-family:var(--font-body);
+  font-size:var(--text-base);
+  line-height:var(--leading-normal);
 }
-.mc .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.mc h1,.mc h2,.mc h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.mc .wrap{max-width:var(--max-content);margin:0 auto;padding:0 24px}
+.mc h1,.mc h2{font-family:var(--font-display);font-weight:var(--weight-regular);color:var(--color-ink);overflow-wrap:break-word;min-width:0;text-wrap:balance;margin:0}
+.mc h3{font-family:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-ink);margin:0}
 .mc p{margin:0 0 1em}
-.mc a{color:var(--accent)}
-.mc .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.mc .rule{height:1px;background:var(--rule);border:0;margin:0}
-
-/* header */
-.mc header.top{border-bottom:1px solid var(--rule);background:var(--card)}
-.mc .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
-.mc .brand{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.mc .brand span{color:var(--accent)}
-.mc .topmeta{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mc a{color:var(--color-accent)}
 
 /* hero */
-.mc .hero{background:var(--card);border-bottom:1px solid var(--rule);padding:52px 0 0}
-.mc .hero h1{font-size:clamp(34px,6.2vw,68px);max-width:16ch}
-.mc .hero h1 em{font-style:normal;color:var(--accent)}
-.mc .lede{font-size:19px;max-width:60ch;margin-top:20px;color:#2A2E38}
-.mc .terrain-wrap{margin-top:34px;overflow-x:auto;padding-bottom:6px}
-.mc .terrain-note{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;padding:10px 0 26px}
+.mc .hero{padding:64px 0 0;border-bottom:1px solid var(--color-border)}
+.mc .hero h1{font-size:clamp(2.5rem,5vw,3.5rem);line-height:1.05;letter-spacing:-0.03em;max-width:18ch}
+.mc .lede{font-size:var(--text-lg);max-width:60ch;margin-top:24px;color:var(--color-ink-soft)}
+.mc .terrain-wrap{margin-top:32px;overflow-x:auto;padding-bottom:8px}
+.mc .terrain-note{font-size:var(--text-sm);color:var(--color-ink-muted);display:flex;gap:20px;flex-wrap:wrap;padding:12px 0 28px}
 .mc svg .cube-out{opacity:.13}
 .mc svg .cube{cursor:pointer}
 .mc svg .cube:hover .top{filter:brightness(1.12)}
 
-/* stats */
-.mc .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid var(--rule)}
-.mc .stat{padding:22px 20px;border-right:1px solid var(--rule2)}
+/* cifras */
+.mc .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--color-border)}
+.mc .stat{padding:24px 20px;border-right:1px solid var(--color-border)}
 .mc .stat:last-child{border-right:0}
-.mc .stat b{display:block;font-family:var(--disp);font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.mc .stat small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}
+.mc .stat b{display:block;font-family:var(--font-display);font-weight:var(--weight-regular);font-size:var(--text-3xl);letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums}
+.mc .stat small{display:block;font-size:var(--text-sm);color:var(--color-ink-muted);margin-top:8px;line-height:1.45}
 
-/* sections */
+/* secciones */
 .mc section{padding:56px 0}
-.mc .sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
-.mc .sechead h2{font-size:clamp(22px,3vw,30px)}
-.mc .secsub{color:var(--muted);max-width:66ch;font-size:16px;margin-bottom:26px}
+.mc section h2{font-size:var(--text-2xl);line-height:1.15;letter-spacing:-0.02em;margin-bottom:12px}
+.mc .secsub{color:var(--color-ink-soft);max-width:65ch;margin-bottom:28px}
 
-/* filters */
-/* Por defecto la barra NO es pegajosa. Dentro del layout del sitio ya hay una
-   cabecera sticky, y dos barras apiladas se comen demasiado alto en pantallas
-   cortas. Quien quiera tenerla siempre a mano la fija con el botón.
-   Al fijarla se ancla bajo la cabecera usando la altura que publica
-   BaseLayout, nunca en top:0, o quedaría tapada por ella. */
+/* filtros: columna lateral fija, anclada bajo la cabecera del sitio */
 .mc .mc-cuerpo{
   display:grid;
-  grid-template-columns:250px minmax(0,1fr);
-  gap:34px;
-  max-width:1080px;
+  grid-template-columns:256px minmax(0,1fr);
+  gap:36px;
+  max-width:var(--max-content);
   margin:0 auto;
   padding:0 24px;
   align-items:start;
 }
 .mc .filters{
   position:sticky;
-  top:calc(var(--altura-cabecera,0px) + 18px);
-  max-height:calc(100vh - var(--altura-cabecera,0px) - 36px);
+  top:calc(var(--altura-cabecera,0px) + 20px);
+  max-height:calc(100dvh - var(--altura-cabecera,0px) - 40px);
   overflow-y:auto;
-  background:var(--card);
-  border:1px solid var(--rule);
-  border-radius:3px;
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
   z-index:20;
 }
-/* Las secciones dejan de poner su propio ancho: ahora lo fija la retícula. */
 .mc .mc-columna .wrap{max-width:none;padding:0;margin:0}
 .mc .mc-columna section{padding:40px 0}
-.mc .filters-inner{padding:16px 16px 18px;display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.mc .filters-inner{padding:16px;display:flex;flex-direction:column;gap:20px;align-items:stretch}
 .mc .fgroups{display:flex;flex-direction:column;gap:16px}
-.mc .fgroup{display:flex;flex-direction:column;gap:7px}
-.mc .fgroup>span{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.mc .chips{display:flex;gap:5px;flex-wrap:wrap}
-.mc .chip{font-family:var(--mono);font-size:11px;padding:4px 9px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px;line-height:1.5}
-.mc .chip:hover{border-color:var(--accent)}
-.mc .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.mc .chip:focus-visible,.mc .tbtn:focus-visible,.mc .reset:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.mc .fbar{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--rule2)}
-.mc .count{font-family:var(--mono);font-size:12px;font-weight:600}
-.mc .count b{color:var(--accent);font-size:15px}
-.mc .reset{font-family:var(--mono);font-size:11px;background:none;border:1px solid var(--rule);padding:4px 9px;cursor:pointer;border-radius:2px}
+.mc .fgroup{display:flex;flex-direction:column;gap:8px}
+.mc .fgroup>span{font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-ink-soft)}
+.mc .chips{display:flex;gap:4px;flex-wrap:wrap}
+.mc .chip{font-family:var(--font-body);font-size:var(--text-xs);font-weight:var(--weight-medium);min-height:32px;padding:4px 10px;border:1px solid var(--color-border);background:transparent;color:var(--color-ink-soft);cursor:pointer;border-radius:var(--radius-sm);line-height:1.4;transition:border-color var(--transition-fast),color var(--transition-fast),background-color var(--transition-fast)}
+.mc .chip:hover{border-color:var(--color-border-strong);color:var(--color-ink)}
+.mc .chip:active{background:var(--color-surface-soft)}
+.mc .chip[aria-pressed="true"]{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-bg)}
+.mc .chip:disabled,.mc .reset:disabled{opacity:.5;cursor:not-allowed}
+.mc .fbar{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--color-border)}
+.mc .count{font-size:var(--text-sm);color:var(--color-ink-soft)}
+.mc .count b{color:var(--color-ink);font-weight:var(--weight-semibold);font-variant-numeric:tabular-nums}
+.mc .reset{font-family:var(--font-body);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-ink);background:transparent;border:1px solid var(--color-border-strong);min-height:36px;padding:4px 12px;cursor:pointer;border-radius:var(--radius-md);transition:border-color var(--transition-fast),background-color var(--transition-fast)}
+.mc .reset:hover{border-color:var(--color-ink);background:var(--color-surface-soft)}
+.mc .reset:active{background:var(--color-border)}
 
-/* cards / charts */
-.mc .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:820px){.mc .grid2{grid-template-columns:1fr}}
-.mc .card{background:var(--card);border:1px solid var(--rule);padding:22px}
-.mc .card h3{font-size:16px;font-weight:700;letter-spacing:0}
-.mc .card .hint{font-family:var(--mono);font-size:11px;color:var(--muted);margin:6px 0 16px;line-height:1.5}
-.mc .bars{display:flex;flex-direction:column;gap:9px}
-.mc .bar{display:grid;grid-template-columns:minmax(96px,32%) 1fr auto;gap:10px;align-items:center;font-size:13px}
-.mc .bar .lab{font-family:var(--mono);font-size:11px;text-align:right;color:var(--ink-soft);line-height:1.3}
-.mc .bar .track{background:var(--rule2);height:15px;position:relative}
-.mc .bar .fill{height:100%;background:var(--accent);transition:width .38s cubic-bezier(.4,0,.2,1)}
-.mc .bar .val{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:46px}
-.mc .bar.thin .fill{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 6px)}
-.mc .legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px}
-.mc .legend i{width:9px;height:9px;display:inline-block;margin-right:5px;border-radius:1px}
-.mc .empty{font-family:var(--mono);font-size:12px;color:var(--muted);padding:26px 0;text-align:center}
+/* tarjetas y barras */
+.mc .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.mc .grid2{grid-template-columns:minmax(0,1fr)}}
+.mc .card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:24px}
+.mc .card h3{font-size:var(--text-lg);line-height:var(--leading-snug)}
+.mc .card .hint{font-size:var(--text-sm);color:var(--color-ink-muted);margin:4px 0 16px;line-height:1.5}
+.mc .card-net{padding:0;overflow:hidden}
+.mc .bars{display:flex;flex-direction:column;gap:8px}
+.mc .bar{display:grid;grid-template-columns:minmax(96px,32%) minmax(0,1fr) auto;gap:12px;align-items:center}
+.mc .bar .lab{font-size:var(--text-sm);text-align:right;color:var(--color-ink-soft);line-height:1.3}
+.mc .bar .track{background:var(--color-surface-soft);height:16px;position:relative;border-radius:2px;overflow:hidden}
+.mc .bar .fill{width:100%;height:100%;background:var(--color-accent);transform-origin:left center;transition:transform .38s cubic-bezier(.4,0,.2,1)}
+.mc .bar .val{font-size:var(--text-sm);color:var(--color-ink-muted);min-width:48px;font-variant-numeric:tabular-nums}
+.mc .bar.thin .fill{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--color-surface) 55%,transparent) 0 3px,transparent 3px 6px)}
+.mc .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--text-sm);color:var(--color-ink-muted);margin-top:16px}
+.mc .legend i{width:8px;height:8px;display:inline-block;margin-right:4px;border-radius:1px}
+.mc .empty{font-size:var(--text-sm);color:var(--color-ink-muted);padding:24px 0;text-align:center}
 
-/* network */
-.mc #net{width:100%;height:420px;display:block;background:var(--card)}
-/* table */
-.mc .tablewrap{background:var(--card);border:1px solid var(--rule);overflow-x:auto}
-.mc table{border-collapse:collapse;width:100%;font-size:13px}
-.mc th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);color:var(--muted);white-space:nowrap;position:sticky;top:0;background:var(--card)}
-.mc .tbtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;letter-spacing:inherit;text-transform:inherit}
-.mc td{padding:11px 12px;border-bottom:1px solid var(--rule2);vertical-align:top}
-.mc tbody tr:hover{background:var(--paper2)}
-.mc td.ttl{max-width:400px;font-family:var(--body)}
-.mc td.mono{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
-.mc .qtag{font-family:var(--mono);font-size:10px;border:1px solid var(--rule);padding:1px 5px;border-radius:2px}
+/* red */
+.mc #net{width:100%;height:420px;display:block;background:var(--color-surface)}
 
-/* notes */
-.mc .note{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--amber);padding:20px 22px;font-size:15px}
-.mc .note h3{font-size:14px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+/* tabla */
+.mc .tablewrap{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow-x:auto}
+.mc table{border-collapse:collapse;width:100%;font-size:var(--text-sm)}
+.mc th{font-size:var(--text-sm);font-weight:var(--weight-medium);text-align:left;padding:12px;border-bottom:1px solid var(--color-border-strong);color:var(--color-ink-soft);white-space:nowrap;position:sticky;top:0;background:var(--color-surface)}
+.mc .tbtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+.mc .tbtn:hover{color:var(--color-ink)}
+.mc td{padding:12px;border-bottom:1px solid var(--color-border);vertical-align:top}
+.mc tbody tr:hover{background:var(--color-surface-soft)}
+.mc td.ttl{max-width:400px;color:var(--color-ink)}
+.mc td.mono{font-size:var(--text-sm);color:var(--color-ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mc td.mono.ancho{white-space:normal;max-width:150px}
+.mc .qtag{font-size:var(--text-xs);font-weight:var(--weight-medium);border:1px solid var(--color-border);padding:2px 6px;border-radius:var(--radius-sm)}
+.mc .tblnote{margin-top:12px}
+
+/* nota de lectura: la pestaña terracota del sitio para los objetos de investigación */
+.mc .note{background:var(--color-surface);border:1px solid var(--color-border);border-left:3px solid var(--color-warm);border-radius:0 var(--radius-lg) var(--radius-lg) 0;padding:24px 28px;color:var(--color-ink-soft)}
+.mc .note h3{font-size:var(--text-lg);margin-bottom:12px}
 .mc .note ol{margin:0;padding-left:20px}
-.mc .note li{margin-bottom:9px}
-.mc footer{background:var(--ink);color:#C6CBD6;padding:44px 0;font-size:14px;margin-top:20px}
-.mc footer a{color:#A9A3F5}
-.mc footer .eyebrow{color:#7E8798}
-.mc .cite{font-family:var(--mono);font-size:12px;background:#1E212A;padding:14px;margin-top:12px;line-height:1.7;overflow-x:auto}
-.mc .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;padding:8px 10px;max-width:280px;line-height:1.5;z-index:60;opacity:0;transition:opacity .12s;border-radius:2px}
+.mc .note li{margin-bottom:8px}
+
+/* procedencia: el panel de cita de Recursos */
+.mc .procedencia{border-top:1px solid var(--color-border);padding:56px 0 8px;margin-top:20px;color:var(--color-ink-soft)}
+.mc .procedencia h2{font-size:var(--text-2xl);line-height:1.15;letter-spacing:-0.02em;margin-bottom:12px}
+.mc .procedencia-texto{max-width:65ch}
+.mc .cite{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-ink);background:var(--color-surface-soft);border-radius:var(--radius-md);padding:16px;margin-top:12px;line-height:1.7;overflow-x:auto;max-width:72ch}
+.mc .procedencia-licencia{margin-top:20px;font-size:var(--text-sm);color:var(--color-ink-muted)}
+
+/* tooltip */
+.mc .tip{position:fixed;pointer-events:none;background:var(--color-ink);color:var(--color-bg);font-size:var(--text-xs);padding:8px 12px;max-width:280px;line-height:1.5;z-index:60;opacity:0;transition:opacity .12s;border-radius:var(--radius-sm)}
+.mc .tip .tip-meta{color:color-mix(in srgb,var(--color-bg) 70%,transparent)}
+
 @media (prefers-reduced-motion:reduce){.mc *{transition:none!important;animation:none!important;scroll-behavior:auto}}
-/* Por debajo de 900px la columna lateral estrangula los gráficos, así que se
-   apila encima del contenido y deja de ser fija: un lateral pegajoso en una
-   pantalla estrecha se come la mitad de la ventana. */
+/* Por debajo de 900px la columna lateral estrangula los gráficos: se apila
+   encima del contenido y deja de ser fija. */
 @media(max-width:900px){
-  .mc .mc-cuerpo{grid-template-columns:1fr;gap:0}
+  .mc .mc-cuerpo{grid-template-columns:minmax(0,1fr);gap:0}
   .mc .filters{position:static;max-height:none;overflow-y:visible;margin-bottom:8px}
-  .mc .filters-inner{flex-direction:row;flex-wrap:wrap;gap:22px}
-  .mc .fgroups{flex-direction:row;flex-wrap:wrap;gap:22px;width:100%}
-  .mc .fbar{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-bottom:0;padding-bottom:0}
+  .mc .filters-inner{flex-direction:row;flex-wrap:wrap;gap:20px}
+  .mc .fgroups{flex-direction:row;flex-wrap:wrap;gap:20px;width:100%}
+  .mc .fbar{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-bottom:0;padding-bottom:0}
 }
 @media(max-width:640px){
-  .mc .stat{border-right:0;border-bottom:1px solid var(--rule2)}
-  .mc{font-size:16px}
+  .mc .stat{border-right:0;border-bottom:1px solid var(--color-border)}
 }
 </style>
 
 <script>
 // @ts-nocheck
-// Código portado tal cual de la implementación de referencia, que es
-// JavaScript de DOM sin tipar. astro check saca 93 quejas de estrictitud
-// —implicit any y possibly null, sobre todo—, ninguna de las cuales es un
-// fallo real: son el precio de no reescribirlo. Tiparlo es trabajo pendiente
-// y conviene hacerlo si esto crece; mientras tanto, la marca deja claro que
-// el fichero está fuera del chequeo y no que el chequeo lo aprueba.
+// Código portado de la implementación de referencia, que es JavaScript de DOM
+// sin tipar. astro check saca quejas de estrictitud (implicit any, possibly
+// null), ninguna un fallo real. Tiparlo es trabajo pendiente.
 import DATA from '../../data/minecraft.json';
 
 const S = DATA.studies;
-// Espejo de --c1..--c6. El terreno pinta con canvas y SVG, donde no llega una
-// variable CSS, así que la serie vive por duplicado: si se toca una, la otra
-// también, o los bloques del terreno dejarían de coincidir con las barras.
-const PAL = ['#5046E4','#0E7C86','#D86842','#8B2E6B','#5C7A29','#4A5568'];
+// El terreno (SVG) y la red (canvas) no leen variables CSS por sí solos, así
+// que el script toma los valores de tokens.css al cargar: una sola fuente para
+// las barras, el terreno y la red.
+const CSSV = getComputedStyle(document.documentElement);
+const tok = (n) => CSSV.getPropertyValue(n).trim();
+const PAL = [1, 2, 3, 4, 5, 6].map((i) => tok('--data-' + i));
+const C = {
+  surface: tok('--color-surface'), ink: tok('--color-ink'), muted: tok('--color-ink-muted'),
+  accent: tok('--color-accent'), font: tok('--font-body')
+};
 const AIMS = ["Potencial pedagógico de la herramienta","Dominio cognitivo","Dominio conductual","Dominio afectivo","Dominio social","Multidimensional"];
 const aimColor = a => PAL[Math.max(0, AIMS.indexOf(a))];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -374,6 +347,8 @@ const pass = d => FDEF.every(f => {
 });
 
 /* ---------- barras ---------- */
+// La barra se dibuja a ancho completo y se escala en X: transform se anima en
+// el compositor, width obligaba a recalcular la maqueta en cada fotograma.
 function bars(el, pairs, opts) {
   opts = opts || {}; const node = document.getElementById(el);
   pairs = pairs.filter(p => p[1] > 0);
@@ -382,9 +357,9 @@ function bars(el, pairs, opts) {
   const max = Math.max(...pairs.map(p => p[1]));
   node.innerHTML = pairs.map(p => {
     const pct = tot ? Math.round(p[1] / tot * 100) : 0;
-    const col = opts.color ? opts.color(p[0]) : 'var(--accent)';
+    const col = opts.color ? opts.color(p[0]) : 'var(--color-accent)';
     return '<div class="bar' + (p[1] < 5 ? ' thin' : '') + '"><div class="lab">' + p[0] +
-      '</div><div class="track"><div class="fill" style="width:' + (p[1]/max*100) + '%;background:' + col +
+      '</div><div class="track"><div class="fill" style="transform:scaleX(' + (p[1]/max) + ');background-color:' + col +
       '"></div></div><div class="val">' + p[1] + ' · ' + pct + '%</div></div>';
   }).join('');
 }
@@ -405,6 +380,7 @@ function drawTerrain(sel) {
   terrain.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   terrain.setAttribute('width', Math.max(W, 640)); terrain.setAttribute('height', H);
   terrain.style.maxWidth = '100%';
+  const edge = '" stroke="' + C.surface + '" stroke-width="1"/>';
   let out = '';
   YEARS.forEach((y, i) => {
     const col = S.filter(d => d.y === y);
@@ -413,18 +389,18 @@ function drawTerrain(sel) {
       const on = sel.has(d.id), c = aimColor(d.aim);
       const yy = by - k * CS;
       const g = '<g class="cube' + (on ? '' : ' cube-out') + '" data-id="' + d.id + '">' +
-        '<polygon class="top" points="' + bx + ',' + (yy-CH) + ' ' + (bx+CW/2) + ',' + (yy-CH*1.5) + ' ' + (bx+CW) + ',' + (yy-CH) + ' ' + (bx+CW/2) + ',' + (yy-CH/2) + '" fill="' + c + '" stroke="#fff" stroke-width="1"/>' +
-        '<polygon points="' + bx + ',' + (yy-CH) + ' ' + (bx+CW/2) + ',' + (yy-CH/2) + ' ' + (bx+CW/2) + ',' + yy + ' ' + bx + ',' + (yy-CH/2) + '" fill="' + c + '" opacity=".78" stroke="#fff" stroke-width="1"/>' +
-        '<polygon points="' + (bx+CW/2) + ',' + (yy-CH/2) + ' ' + (bx+CW) + ',' + (yy-CH) + ' ' + (bx+CW) + ',' + (yy-CH/2) + ' ' + (bx+CW/2) + ',' + yy + '" fill="' + c + '" opacity=".55" stroke="#fff" stroke-width="1"/></g>';
+        '<polygon class="top" points="' + bx + ',' + (yy-CH) + ' ' + (bx+CW/2) + ',' + (yy-CH*1.5) + ' ' + (bx+CW) + ',' + (yy-CH) + ' ' + (bx+CW/2) + ',' + (yy-CH/2) + '" fill="' + c + edge +
+        '<polygon points="' + bx + ',' + (yy-CH) + ' ' + (bx+CW/2) + ',' + (yy-CH/2) + ' ' + (bx+CW/2) + ',' + yy + ' ' + bx + ',' + (yy-CH/2) + '" fill="' + c + '" opacity=".78' + edge +
+        '<polygon points="' + (bx+CW/2) + ',' + (yy-CH/2) + ' ' + (bx+CW) + ',' + (yy-CH) + ' ' + (bx+CW) + ',' + (yy-CH/2) + ' ' + (bx+CW/2) + ',' + yy + '" fill="' + c + '" opacity=".55' + edge + '</g>';
       out += g;
     });
-    out += '<text x="' + (bx + CW/2) + '" y="' + (H - 12) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E6E7D">' + String(y).slice(2) + '</text>';
-    out += '<text x="' + (bx + CW/2) + '" y="' + (by - col.length * CS - 6) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0F0F1A">' + col.length + '</text>';
+    out += '<text x="' + (bx + CW/2) + '" y="' + (H - 12) + '" text-anchor="middle" font-family="' + C.font.replace(/"/g, "'") + '" font-size="11" fill="' + C.muted + '">' + String(y).slice(2) + '</text>';
+    out += '<text x="' + (bx + CW/2) + '" y="' + (by - col.length * CS - 6) + '" text-anchor="middle" font-family="' + C.font.replace(/"/g, "'") + '" font-size="11" font-weight="600" fill="' + C.ink + '">' + col.length + '</text>';
   });
   terrain.innerHTML = out;
   terrain.querySelectorAll('.cube').forEach(g => {
     const d = S[+g.dataset.id];
-    const info = '<b>' + d.a + '</b> (' + d.y + ')<br>' + d.t + '<br><span style="color:#9FA7B6">' + d.j + ' · ' + d.q + ' · ' + d.aim + '</span>';
+    const info = '<b>' + d.a + '</b> (' + d.y + ')<br>' + d.t + '<br><span class="tip-meta">' + d.j + ', ' + d.q + '<br>' + d.aim + '</span>';
     g.addEventListener('mouseenter', e => showTip(e, info));
     g.addEventListener('mousemove', e => showTip(e, info));
     g.addEventListener('mouseleave', hideTip);
@@ -476,17 +452,19 @@ function step(W,H) {
 function paint(W,H) {
   ctx.clearRect(0,0,W,H);
   ctx.lineCap = 'round';
+  ctx.strokeStyle = C.accent;
   links.forEach(l => { const a = nodes[l.s], b = nodes[l.t];
-    ctx.strokeStyle = 'rgba(58,49,216,' + Math.min(.06 + l.w*.06, .34) + ')';
+    ctx.globalAlpha = Math.min(.06 + l.w*.06, .34);
     ctx.lineWidth = Math.min(l.w*.8, 3.5);
     ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); });
+  ctx.globalAlpha = 1;
   nodes.forEach(n => { const r = 3.4 + Math.sqrt(n.f)*2.5;
-    ctx.fillStyle = n.f >= 6 ? '#5046E4' : '#0E7C86';
+    ctx.fillStyle = n.f >= 6 ? C.accent : PAL[1];
     ctx.beginPath(); ctx.arc(n.x,n.y,r,0,6.284); ctx.fill();
-    if (n.f >= 2) { ctx.font = (n.f >= 6 ? '600 ' : '') + Math.min(9 + n.f*.5, 14) + 'px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#0F0F1A'; ctx.textAlign = 'center';
+    if (n.f >= 2) { ctx.font = (n.f >= 6 ? '600 ' : '500 ') + Math.min(10 + n.f*.5, 15) + 'px ' + C.font;
+      ctx.fillStyle = C.ink; ctx.textAlign = 'center';
       ctx.fillText(n.k, n.x, n.y - r - 4); } });
-  if (!nodes.length) { ctx.font = '12px "JetBrains Mono", monospace'; ctx.fillStyle = '#6E6E7D';
+  if (!nodes.length) { ctx.font = '13px ' + C.font; ctx.fillStyle = C.muted;
     ctx.textAlign = 'center'; ctx.fillText('Selección demasiado pequeña para construir la red', W/2, H/2); }
 }
 function tick(W,H) { step(W,H); paint(W,H); raf = requestAnimationFrame(() => tick(W,H)); }
@@ -506,9 +484,9 @@ function table(list) {
     const x = a[sortK] ?? '', y = b[sortK] ?? '';
     return (x > y ? 1 : x < y ? -1 : 0) * sortD; });
   document.getElementById('tbody').innerHTML = l.map(d =>
-    '<tr><td class="mono">' + d.y + '</td><td class="mono" style="white-space:normal;max-width:150px">' + d.a +
-    '</td><td class="ttl">' + d.t + '</td><td class="mono" style="white-space:normal;max-width:140px">' + d.j +
-    '</td><td><span class="qtag">' + d.q + '</span></td><td class="mono">' + (d.edu || '—') +
+    '<tr><td class="mono">' + d.y + '</td><td class="mono ancho">' + d.a +
+    '</td><td class="ttl">' + d.t + '</td><td class="mono ancho">' + d.j +
+    '</td><td><span class="qtag">' + d.q + '</span></td><td class="mono">' + (d.edu || 'N/D') +
     '</td><td class="mono"><a href="' + d.link + '" target="_blank" rel="noopener">abrir</a></td></tr>').join('');
   document.getElementById('tblnote').textContent = l.length + ' artículos en la tabla · ordenados por ' + sortK + (sortD > 0 ? ' ascendente' : ' descendente');
 }

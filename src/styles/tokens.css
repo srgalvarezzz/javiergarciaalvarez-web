@@ -56,6 +56,15 @@
   --color-danger: #C2362F;
   --color-danger-soft: #FCEBEB;
 
+  /* Serie categórica de los gráficos (codifica datos, no marca). La lee el
+     script del explorador de Minecraft para el terreno, la red y las barras. */
+  --data-1: #5046E4;
+  --data-2: #0E7C86;
+  --data-3: #D86842;
+  --data-4: #8B2E6B;
+  --data-5: #5C7A29;
+  --data-6: #4A5568;
+
   /* ============ TIPOGRAFÍA ============ */
 
   /* Familias */
