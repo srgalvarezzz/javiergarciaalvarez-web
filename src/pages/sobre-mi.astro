@@ -22,6 +22,7 @@ import { persona } from '../utils/jsonld';
           <div><dt>Rol</dt><dd>Personal Docente e Investigador</dd></div>
           <div><dt>Institución</dt><dd>Universidad de Extremadura</dd></div>
           <div><dt>Grupo</dt><dd><a href="https://nodoeducativo.net" target="_blank" rel="noopener">Nodo Educativo</a></dd></div>
+          <div><dt>Filiaciones</dt><dd class="about-meta-list"><a href="https://institutoinpex.es" target="_blank" rel="noopener" title="Instituto Universitario de Investigación y Prospección Educativa" aria-label="INPEx, Instituto Universitario de Investigación y Prospección Educativa">INPEx</a><a href="https://sepedagogia.es" target="_blank" rel="noopener">Sociedad Española de Pedagogía</a></dd></div>
           <div><dt>Ubicación</dt><dd>Cáceres, España</dd></div>
         </dl>
       </aside>
@@ -119,6 +120,7 @@ import { persona } from '../utils/jsonld';
     transition: text-decoration-color var(--transition-fast);
   }
   .about-meta dd a:hover { text-decoration-color: var(--color-warm); }
+  .about-meta .about-meta-list { display: flex; flex-direction: column; gap: 0.25rem; }
   .about-meta dd {
     font-family: var(--font-body);
     font-size: var(--text-sm);
